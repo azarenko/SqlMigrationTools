@@ -11,4 +11,6 @@ public class Product
     public string? Description { get; set; }
 
     public int StockQuantity { get; set; }
+
+    public string? Sku { get; set; }
 }
