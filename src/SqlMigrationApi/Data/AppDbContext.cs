@@ -11,6 +11,8 @@ public class AppDbContext : DbContext
 
     public DbSet<Product> Products => Set<Product>();
 
+    public DbSet<Category> Categories => Set<Category>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Product>(entity =>
@@ -20,6 +22,12 @@ public class AppDbContext : DbContext
             entity.Property(p => p.Price).HasColumnType("decimal(18,2)");
             entity.Property(p => p.StockQuantity).HasDefaultValue(0);
             entity.Property(p => p.Sku).HasMaxLength(64);
+        });
+
+        modelBuilder.Entity<Category>(entity =>
+        {
+            entity.HasKey(c => c.Id);
+            entity.Property(c => c.Name).IsRequired().HasMaxLength(200);
         });
     }
 }
