@@ -21,7 +21,6 @@ public class AppDbContext : DbContext
             entity.Property(p => p.Name).IsRequired().HasMaxLength(200);
             entity.Property(p => p.Price).HasColumnType("decimal(18,2)");
             entity.Property(p => p.StockQuantity).HasDefaultValue(0);
-            entity.Property(p => p.Sku).HasMaxLength(64);
 
             entity.HasIndex(p => p.Name);
 
