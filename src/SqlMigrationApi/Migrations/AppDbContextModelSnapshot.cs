@@ -79,6 +79,28 @@ namespace SqlMigrationApi.Migrations
                     b.ToTable("Products");
                 });
 
+            modelBuilder.Entity("SqlMigrationApi.Models.Supplier", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ContactEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Suppliers");
+                });
+
             modelBuilder.Entity("SqlMigrationApi.Models.Product", b =>
                 {
                     b.HasOne("SqlMigrationApi.Models.Category", "Category")
