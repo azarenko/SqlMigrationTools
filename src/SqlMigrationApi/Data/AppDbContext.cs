@@ -23,6 +23,8 @@ public class AppDbContext : DbContext
             entity.Property(p => p.StockQuantity).HasDefaultValue(0);
             entity.Property(p => p.Sku).HasMaxLength(64);
 
+            entity.HasIndex(p => p.Name);
+
             entity.HasOne(p => p.Category)
                 .WithMany()
                 .HasForeignKey(p => p.CategoryId)

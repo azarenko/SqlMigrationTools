@@ -74,6 +74,8 @@ namespace SqlMigrationApi.Migrations
 
                     b.HasIndex("CategoryId");
 
+                    b.HasIndex("Name");
+
                     b.ToTable("Products");
                 });
 
