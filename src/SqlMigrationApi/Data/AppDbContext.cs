@@ -18,6 +18,7 @@ public class AppDbContext : DbContext
             entity.HasKey(p => p.Id);
             entity.Property(p => p.Name).IsRequired().HasMaxLength(200);
             entity.Property(p => p.Price).HasColumnType("decimal(18,2)");
+            entity.Property(p => p.StockQuantity).HasDefaultValue(0);
         });
     }
 }
